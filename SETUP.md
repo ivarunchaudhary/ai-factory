@@ -44,3 +44,17 @@ Look for four identical service paths, one handoff per turn and no pending appro
 ## Local mandate checks
 
 Run `python3 tools/check_mandate.py mandates/*.md` from the repository root. This local implementation follows the [Starfield guide](https://starfieldlabs.ai/ai-tutorials/write-agent-mandate-ai-hackathon-team) and checks room rules too. Review the text manually for task details. To enable the hook in a fresh clone run `git config --local core.hooksPath .githooks`.
+
+## BAND 0.6.3 with OpenCode 1.18.15 on Apple Silicon
+
+If the room queues a message and the OpenCode startup error names OPENCODE_CONFIG_CONTENT, check whether BAND supplied skills as an array. The local launcher in tools/band_opencode.py converts that array to the paths field and leaves other fields alone. It expects /opt/homebrew/bin/opencode.
+
+For this rehearsal the executable copy lives at ../.local-band/opencode so it stays available across branch switches. From this repository root, use the following for each affected factory seat, replacing factory-planner with the correct session name. Apply changes before creating a new room. Restart an existing session only when idle.
+
+```sh
+mkdir -p ../.local-band
+install -m 700 tools/band_opencode.py ../.local-band/opencode
+band runtime template set --session factory-planner --spawn-command "$(cd ../.local-band && pwd)/opencode"
+```
+
+To restore the original launcher, set the spawn command to /opt/homebrew/bin/opencode.
