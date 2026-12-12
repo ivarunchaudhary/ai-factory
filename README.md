@@ -1,6 +1,6 @@
-# Dark Factory
+# AI Factory
 
-Dark Factory is a rehearsal kit for coordinating coding agents in a BAND room. Agents use reusable role instructions, a shared workspace, and test evidence to move a task from planning through release. The kit supports four core seats and a six-seat setup that adds a second builder and a debugger.
+AI Factory is a Dark Factory Hackathon rehearsal kit for coordinating coding agents in a BAND room. Agents use reusable role instructions, a shared workspace, and test evidence to move a task from planning through release. The kit supports four core seats and a six-seat setup that adds a second builder and a debugger.
 
 ## How a run works
 
@@ -20,8 +20,8 @@ The Planner starts with recon, then routes foundation and stage work through the
 Clone the repository and check the mandates. The local check requires Git and Python 3.
 
 ```sh
-git clone https://github.com/ivarunchaudhary/dark-factory.git
-cd dark-factory
+git clone https://github.com/ivarunchaudhary/ai-factory.git
+cd ai-factory
 python3 tools/check_mandate.py mandates/*.md
 ```
 
