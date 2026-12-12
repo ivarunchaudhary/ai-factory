@@ -135,3 +135,11 @@ python3 presentation/replay.py recordings/drill.json recordings/drill.mp4
 ```
 
 The replay uses macOS Courier New by default. On other systems specify a monospace TrueType font with `--font`. The output is an accelerated text review, not live footage.
+
+## Independent release audit for the inventory exercise
+
+From the independent exercise checkout, call the kit's drills/inventory/verify_release.sh with the baseline and candidate commits. Run only on trusted local practice code. For example, with the kit in a sibling directory, run `sh ../dark-factory/drills/inventory/verify_release.sh 5f3fe7b cd8ed2c`. That historical candidate must fail the version marker check. Supply the final product hash to check the fixed image. The script leaves the audit image in colima-factory for inspection.
+
+## Handoff to a second Mac
+
+Create a local bundle from the kit repository using `git bundle create ../ai-factory-practice.bundle HEAD`. Transfer it privately with the practice notes. Clone with `git clone ai-factory-practice.bundle ai-factory` and verify the commit with `git -C ai-factory rev-parse HEAD`. Run the Python tests and mandate scan in README.md before connecting any accounts. Install and authenticate providers separately. Never transfer provider profiles, credentials or working room sessions. Repeat the offline Docker probe and smoke test in a new room. Document the machine, commit, agent versions, pass counts and permission requests.
