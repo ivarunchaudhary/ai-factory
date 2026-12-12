@@ -28,6 +28,7 @@ class Monitor(unittest.TestCase):
             self.assertTrue(handover(text))
         self.assertFalse(handover("FINAL HANDOVER pending"))
         self.assertFalse(handover("## Final handover (pending)"))
+        self.assertFalse(handover("## Final handover"))
 
     def test_quota(self):
         reason = decision([self.job], [self.error], IDS, 4)

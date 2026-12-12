@@ -89,7 +89,7 @@ def alert(planner, reason):
 
 
 def handover(text):
-    return bool(re.search(r"(?im)^[ \t]*(?:#{1,6}[ \t]+)?FINAL HANDOVER[ \t]*$", text))
+    return bool(re.search(r"(?m)^[ \t]*(?:#{1,6}[ \t]+)?FINAL HANDOVER[ \t]*$", text))
 
 
 def main():
