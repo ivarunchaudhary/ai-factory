@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+git diff --cached --quiet -- mandates tools/check_mandate.py && exit 0
+git diff --quiet -- mandates tools/check_mandate.py || {
+  echo "Stage or separate pending mandate and checker edits before validation." >&2
+  exit 1
+}
+python3 -B tools/check_mandate.py mandates/*.md

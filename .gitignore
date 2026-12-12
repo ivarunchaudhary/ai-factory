@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+agent_config.yaml
+*.log
+recordings/
+.DS_Store
