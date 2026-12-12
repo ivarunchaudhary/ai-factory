@@ -5,3 +5,6 @@ agent_config.yaml
 *.log
 recordings/
 .DS_Store
+
+__pycache__/
+*.pyc

@@ -17,12 +17,13 @@ The Planner starts with recon, then routes foundation and stage work through the
 
 ## Quick start
 
-Clone the repository and check the mandates. The local check requires Git and Python 3.
+Clone the repository and check the mandates. The local checks require Git and Python 3.11.4 or newer.
 
 ```sh
 git clone https://github.com/ivarunchaudhary/ai-factory.git
 cd ai-factory
 python3 tools/check_mandate.py mandates/*.md
+python3 -B tools/test_rehearsal.py
 ```
 
 To reproduce the agent team, follow the [setup guide](SETUP.md). It covers the BAND room, Codex and OpenCode connections, and a routing check that can run before setting up Docker. Use synthetic tasks for practice.
@@ -50,6 +51,8 @@ The probe builds a temporary image without network access or build cache, starts
 
 The setup guide creates `service/` as the shared working directory for a run.
 
-## Current status
+## Practice status
 
-[Practice 0](runs/practice-0.md) recorded a passing mandate scan, an offline Docker build and startup, and a local hello-world test. A full BAND run, stage passes, and a Gatekeeper release verdict are still pending.
+Read [FACTORY.md](FACTORY.md) for diagrams, failure rules and observed results. [Rehearsal 3](runs/practice-3.md) reached an offline release with no additional user messages or permission prompts. The routing audit still found four deviations. The [controlled exercise](drills/inventory/JOB.md) deliberately injects faults and must stay outside any official workspace.
+
+[Evidence guide](room-export/README.md) · [MIT license](LICENSE)

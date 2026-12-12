@@ -18,7 +18,9 @@ It mentions the owning seat, as named in the Checker's report or in PROGRESS.md,
 ## Room rules
 - At the start of every turn, read the run profile in PLAN.md and the current state in PROGRESS.md.
 - Only the Planner writes PLAN.md, PROGRESS.md and LOG.md. Every other seat puts anything worth recording into its message: attempts, flaky checks, base image choices, dependency or container changes.
-- End every turn by mentioning exactly one seat that must act next. Stay silent only if another seat already owes the next step.
+- Use a fresh BAND send with one explicit recipient in NEXT. Never reply in a thread, quote a mention, mention the user or send a status copy. Address parallel tasks in separate messages. After the handoff, use jam_no_reply and end the turn. Never send a summary to the previous sender. If no new action is needed, use jam_no_reply alone. Ignore duplicates and messages addressed to others.
+- Only Planner stages files and commits. Builders never write Git metadata or request elevated permissions. Checker and Gatekeeper may only add new pass tags to verified commits. Never reset history or move tags. Restore only owned files for rollback.
+- Use READY for unverified work. Only Planner closes the run with FINAL HANDOVER on its own line in PROGRESS.md and commits the record. End with jam_no_reply. Never send a closing reply to Gatekeeper.
 - Messages use the lines STAGE, STATUS, EVIDENCE, NOTES and NEXT. Evidence stays within fifteen lines.
 - Point to files and commits instead of pasting code.
 - No greetings, thanks or acknowledgements.
