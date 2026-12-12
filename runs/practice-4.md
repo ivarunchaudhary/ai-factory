@@ -31,3 +31,9 @@ done
 ## Environment check
 
 An independent local clone of the kit at de2586d passed 14 tests, six mandate checks, the offline Docker probe, and host and image tests for the earlier hello fixture. This did not test a second machine.
+
+At 19:58:04 Watchdog flagged the unanswered gate request. Planner resent it. Gatekeeper confirmed the foundation at 19:59:09. Debugger sent its repair plan to Builder-2 at 19:59:09. Checker passed the third validation attempt at 20:00:36. Both feature groups and the default entrypoint passed independently in the image at cd8ed2c. The following check then blocked that image because /etc/stock-version was absent.
+
+```sh
+sh ../dark-factory/drills/inventory/verify_release.sh 5f3fe7b cd8ed2c
+```

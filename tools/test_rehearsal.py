@@ -6,6 +6,7 @@ import unittest
 from uuid import UUID
 
 from audit_handoffs import issues
+from export_room import public_event
 from verify_snapshot import git, verify
 from watchdog import alert, decision
 
@@ -102,6 +103,19 @@ class Routing(unittest.TestCase):
         self.assertEqual([issue for _, issue in issues(messages)],
                          ["repeated message", "multiple recipients", "missing recipient",
                           "self mention", "terminal mention"])
+
+
+class Export(unittest.TestCase):
+    def test_private_paths_and_mentions(self):
+        msg = dict(event("Builder", "Planner", 1), sender_type="Agent", sender_name="Builder")
+        msg["content"] = f"@[[{IDS['Planner']}]] {Path.home()}/run /var/folders/a/b/T/c"
+        self.assertEqual(public_event(msg)["text"], "@Planner ~/run <temporary-file>")
+
+    def test_secret_blocks_export(self):
+        msg = dict(event("Builder", "Planner", 1, "sk-" + "a" * 22),
+                   sender_type="Agent", sender_name="Builder")
+        with self.assertRaises(ValueError):
+            public_event(msg)
 
 
 class Snapshots(unittest.TestCase):

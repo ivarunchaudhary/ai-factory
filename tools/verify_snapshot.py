@@ -67,5 +67,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         verify(args.candidate, args.baseline, args.protect, args.require, args.command, args.tag)
-    except (subprocess.CalledProcessError, ValueError, OSError, tarfile.TarError) as exc:
+    except subprocess.CalledProcessError as exc:
+        parser.exit(1, f"BLOCKED {exc.cmd[0]} exited {exc.returncode}\n")
+    except (ValueError, OSError, tarfile.TarError) as exc:
         parser.exit(1, f"BLOCKED {exc}\n")
