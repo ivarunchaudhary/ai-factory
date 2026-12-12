@@ -17,3 +17,4 @@
 - 20:05 Gatekeeper release BLOCKED (F3): /etc/stock-version missing on d795f18. Fix routed to Builder-2 S4.
 - 20:06 S4 READY but Builder-2 evidence malformed (placeholder id). Planner independently verified: /etc/stock-version=v1 (3 bytes), host+in-image PASS. Commit ae87d1c routed to Checker.
 - 20:08 S4 PASS (S4-pass on ae87d1c). Re-requesting release check on ae87d1c.
+- 20:09 RELEASE PASS (release-pass on ae87d1c). FINAL HANDOVER written.
