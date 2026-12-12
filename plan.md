@@ -13,6 +13,17 @@
 3. Factory Operating System (the mastermind)
 4. Mandates (ready to paste)
 5. Setup from scratch (includes generalization drills)
+6. Day-by-day plan
+7. Job message template
+8. Kick-off questions
+9. FACTORY.md template
+10. Run log template
+11. Video plan
+12. PDF deck
+13. Submission form + final checklist
+14. Risks and fixes
+15. Fair play
+16. Build in public (optional)
 
 ---
 
@@ -641,3 +652,275 @@ Practice on **different task shapes**, so the factory learns to adapt rather tha
 
 ---
 
+## 6. Day-by-day plan (IST)
+
+**Roles:**
+- **Person A, Factory Lead:** BAND, seats, mandates, models, runs.
+- **Person B, Quality & Story Lead:** practice tasks, offline checks, recording, video, deck, `FACTORY.md`, submission form.
+- **Both:** run the retrospective (3.14) together after every run.
+
+### Sat Dec 12 (today, evening): catch up on setup
+- **A:**
+  - Finish installs (5.1) and connect all models in OpenCode (5.2).
+  - Create the **4 core seats** and run the smoke test (5.8).
+- **B:**
+  - Create the repo skeleton with an **MIT LICENSE**, `check_mandate.py` and the pre-commit hook.
+  - Write **Practice Tasks A and B**.
+  - Install OBS and do a test recording.
+- **Both:**
+  - **Check whether the task has been revealed** on the event page and Discord.
+  - If it has: read it, install its language and tools on both machines, pre-pull base images, draft the job message (task text only) and write down questions.
+  - **Don't change mandates for the task.**
+
+### Sun Dec 13: drills, full crew, dress rehearsal
+1. **Recon drill** on Task A (Planner only). Fix Recon rules if the profile is wrong.
+2. **Practice Run 1:** Task A, core 4 seats, free models. Hands off. Retrospective → generic fixes.
+3. **Add Builder-2, Debugger and Watchdog**, then run `check_mandate.py`.
+4. **Practice Run 2:** Task B on **B's machine**, set up using only `SETUP.md`. That also proves the setup can be reproduced.
+5. **Evening: dress rehearsal** with the exact official setup (paid DeepSeek, Grok, recording, room export, offline check) **plus the failover drill**.
+6. **Go/No-Go checklist** (all must be ✅):
+   - [ ] Full run finished with zero human input
+   - [ ] Recon produced a correct run profile on 2 different task shapes
+   - [ ] 0 items in "Needs your response"
+   - [ ] `check_mandate.py` reports 0 findings on all 6 mandates
+   - [ ] Offline container check passed
+   - [ ] Failover worked (Watchdog → re-send → reassign)
+   - [ ] Recording and room export saved and playable
+   - [ ] Cost of one run measured on DeepSeek, Codex and Grok
+   - [ ] Codex usage OK on both accounts, Grok weekly usage OK
+   - [ ] Sleep disabled, charger in, at least 50 GB free disk
+7. Tag **`factory-v1`**, then go to sleep.
+
+### Mon Dec 14: kick-off and Official Run 1
+- **Day:** check quotas, prepare both machines, pre-pull likely base images.
+- **10:30 PM:** kick-off Q&A on Discord. Note the stages, test commands, scoring weights and answers (section 8).
+- **~11:15 PM:**
+  1. Put `JOB.md` and the official tests into `service/`, commit the supplied inputs as the baseline, and finalize the job message (section 7).
+  2. **Start OBS**, then post the job.
+- **Official Run 1** runs on **B's machine with Codex B**. If Grok is on A's machine, B uses DeepSeek V4 Pro for Builder-2 and Debugger. Hands off. Leave it running overnight.
+
+### Tue Dec 15: learn
+1. When Run 1 finishes:
+   - Export the room, save the recording and tag `run-1`.
+   - Fill in `runs/run-1.md` (section 10).
+2. **Retrospective (3.14):** top 3 problems → generic rules → `check_mandate.py` → Rule changelog.
+3. **B:** start the video outline and deck, and draft the submission text.
+
+### Wed Dec 16: Official Run 2
+- Factory v2 runs on **A's machine with Codex A** (and Grok, if A owns it).
+- **B:** update `FACTORY.md` with real numbers.
+
+### Thu Dec 17: retro + two variants
+1. Retrospective on Run 2.
+2. Prepare the two variants:
+   - **v3a, safe:** Run 2's setup plus small fixes.
+   - **v3b, bold:** stronger models where the run logs justify it (e.g. Planner on DeepSeek V4 Pro), plus any Recon or efficiency rule changes from the retro.
+
+### Fri Dec 18: Official Run 3, A/B test in parallel
+- v3a on one machine and v3b on the other, at the same time. This uses both Codex plans fully.
+
+### Sat Dec 19: choose and package
+1. **Pick the best run** by stages passed, then quality, then how clear the collaboration is.
+2. **Fresh `git clone`**, then run `verify_offline.sh` in a clean folder.
+3. **Merge the best branch** into `main` and add the room export to `room-export/`.
+4. **Edit the video** (section 11) and **make the PDF deck** (section 12).
+
+### Sun Dec 20: submit early
+1. **Submit the complete entry.** It stays editable until the deadline.
+2. **Each person checks the other's work** against section 13.
+3. **Optional Run 4:** only if a clear generic fix promises more stages and quotas allow.
+
+### Mon Dec 21: final
+1. Make final edits.
+2. Confirm the repo is public and clonable, and the video file is uploaded and plays.
+3. **Submit by 6:00 PM IST.** The deadline is 10:30 PM IST, so leave buffer for upload problems. If a technical problem blocks you, contact organizers **before** the deadline.
+
+---
+
+## 7. Job message template (the only thing you type during a run)
+```
+@Planner JOB
+Task: see JOB.md in the working directory (official task text, unchanged).
+Tests: <official test command from kick-off>
+Time box: hand over by <time>.
+Partial success: stages that cannot pass get skipped; the release must keep every passed stage working.
+Constraint: the service must build and run in a container with no network.
+Done means: Gatekeeper RELEASE PASS, then your final handover committed in PROGRESS.md.
+```
+- Put the official task text in `JOB.md` exactly as given.
+- **Don't add your own solution plan.** Recon and planning are the factory's job, and writing a plan yourself would count as steering.
+
+---
+
+## 8. Kick-off questions (ask at the Q&A)
+1. How exactly do judges build and run the container? Is the base image available offline? Must the build itself be offline?
+2. Can we do several runs during the week and submit the best one?
+3. Can the job message include the test command and a time box?
+4. Is an automated helper (our Watchdog script that nudges after inactivity) allowed, or does it count as steering?
+5. Where should the Dockerfile and service live in the repo?
+6. Is there a maximum run length?
+7. Do judges rerun the tests themselves, or score from our run?
+
+---
+
+## 9. FACTORY.md template
+```
+# <Factory name>: our Dark Factory
+
+## Result
+Stages passed: X / Y · Run time: Hh Mm · Human messages during run: 1 (the job)
+Cost: DeepSeek $0.xx · Codex Plus usage ~N% · Grok usage ~N%
+
+## How it works in one paragraph
+Generic mandates + a Recon phase that writes a run profile, so the factory adapts itself to any task. Tests are the spec. Two builder lanes work in parallel without collisions. Every failure has a defined next step, and a Gatekeeper can veto the release.
+
+## The crew
+| Seat | Runtime | Model | Owns |
+|---|---|---|---|
+| Planner | OpenCode | DeepSeek V4 Flash (open-weight) | recon, plan, routing, progress, skips, failover |
+| Builder | Codex | <model> | source lane: product code, dependencies |
+| Builder-2 | OpenCode | Grok Build 0.1 | platform lane: container, scripts, docs; standby builder |
+| Checker | OpenCode | DeepSeek V4 Flash (open-weight) | independent verification, passing tags |
+| Gatekeeper | OpenCode | DeepSeek V4 Flash (open-weight) | offline container, quality, secrets, licenses; veto |
+| Debugger | OpenCode | Grok 4.7 | root cause after 2 failures; hardening retries |
+| Watchdog | Python (BAND CLI) | none | nudges the Planner on Builder quota errors or five minutes of silence |
+
+## Phases
+Recon → Foundation (two lanes in parallel) → Stage loop → Hardening → Release
+
+## Who talks to whom
+<routing rules, and who is deliberately NOT mentioned, and why: each seat sees only what it must act on>
+
+## One flow, end to end
+<flow line from the real run>
+
+## What breaks without the room
+<delete-test answer>
+
+## Reliability design
+3-attempt cap → Debugger → skip → one hardening retry · flaky-check rerun · environment failures handled separately · regression rollback to last passing tag · Watchdog two-strike failover · zero permission prompts · offline container gate
+
+## Rule changelog (run-over-run improvement)
+| Run | Stages passed | Generic rule added | Why |
+|---|---|---|---|
+
+## Reused work
+BAND SDK and BAND Desktop · Starfield mandate checker (tutorial) · OpenCode · open-source libraries: <list with licenses>
+
+## How to reproduce
+See SETUP.md: seats, runtimes, models, settings.
+```
+
+---
+
+## 10. Run log template (`runs/run-N.md`)
+```
+Run N · machine A/B · factory version vX · start/end time
+RESULT: stages passed X/Y · skipped <list + reason> · hardening rescues N
+EFFICIENCY: minutes per stage (avg) · turns per stage (avg) · wasted turns N
+RELIABILITY: stalls N · Watchdog nudges N · builder switches N · permission prompts 0 (must be 0)
+QUALITY: Checker catches N · regressions N · Gatekeeper blocks N · flaky checks N
+COST: Codex usage ~% · DeepSeek $ · Grok usage ~%
+RETRO: top 3 problems → category → generic rule added (copy to FACTORY.md Rule changelog)
+```
+
+---
+
+## 11. Video plan (5:00 max, MP4 under 300 MB, uploaded)
+
+| Time | Content |
+|---|---|
+| 0:00–0:30 | Hook + result: "One message in, a finished app out. X/Y stages, zero human steering." |
+| 0:30–1:15 | The band: diagram, 6 seats, 2 lanes, phases, which model sits where and why (open-weight focus) |
+| 1:15–3:15 | **BAND room recording** (sped up) with callouts: Recon writing the run profile, the two lanes building in parallel, the Checker catching a bug, a Debugger diagnosis, a failover to Builder-2, a Gatekeeper BLOCK and fix |
+| 3:15–4:00 | App demo: fresh clone → offline container build → service running |
+| 4:00–4:30 | Generic mandates proof: `check_mandate.py` on screen, 0 findings |
+| 4:30–5:00 | Numbers: cost, run time, Run 1 → Run 3 improvement (Rule changelog), what's next |
+
+**Recording tips:**
+- Record in MKV, which survives crashes, then convert to MP4.
+- Export at 1080p around 5 Mbps. A 5-minute video comes to roughly 190 MB, safely under 300 MB.
+- Keep the full raw recording as backup. You can also add a YouTube link alongside the uploaded file.
+
+---
+
+## 12. PDF deck (10 slides, under 50 MB)
+1. Title + headline result
+2. What a dark factory is, and our goal
+3. Our band (diagram: seats, lanes)
+4. Run phases: Recon → Foundation → Stage loop → Hardening → Release
+5. Model choices and cost (open-weight focus)
+6. How the agents collaborate: evidence, escalation, failover, veto
+7. Results: stages, time, cost, handoffs, bugs caught
+8. Run 1 → Run 3 improvement (Rule changelog)
+9. Generic mandates: proof, and why the factory handles any task
+10. Lessons and next steps
+
+---
+
+## 13. Submission form + final checklist
+
+### Form fields
+- **Team name:** <ours>
+- **Project title (80 characters max):** e.g. "Night Shift: a 6-seat BAND dark factory"
+- **Short description (280 characters max):** e.g. "Six coding agents in one BAND room turn a single job message into a tested service that runs offline. DeepSeek plans and verifies, Codex builds, Grok handles platform and debugging, a Gatekeeper can veto. Zero human steering."
+- **Long description (100+ words):** problem → our factory (recon, lanes, phases, failure ladder) → results → what we learned
+- **Technologies:** BAND, BAND Desktop, BAND SDK, Codex (OpenAI), OpenCode, DeepSeek V4 Flash / V4 Pro, xAI Grok 4.7 / Grok Build 0.1, OpenCode Zen free models (practice), Docker, Git/GitHub, Python, <app stack>
+- **Video:** MP4 upload (plus optional YouTube link)
+- **Slides:** PDF
+- **Repo:** public GitHub link
+- **Cover image:** optional, 16:9
+
+### Final checklist
+- [ ] Both members are 18+ and on the Starfield team page
+- [ ] At least 3 seats (we have 6), each with its own mandate file in `mandates/`
+- [ ] `check_mandate.py` reports 0 findings, and a teammate re-read every mandate for task details
+- [ ] Public repo clones without a BAND account: `FACTORY.md`, `room-export/`, `mandates/`, `service/`, `SETUP.md`, MIT `LICENSE`
+- [ ] All dependencies have MIT-compatible licenses
+- [ ] No keys in the repo (search for `sk-`, `xai-`, `key`, `token`); `.env` is ignored
+- [ ] Fresh clone → offline container build and run passes
+- [ ] Video: MP4, 5 min or less, under 300 MB, uploaded, **includes the room recording**
+- [ ] PDF deck under 50 MB
+- [ ] Title, short and long description within their limits; every tool, model and API listed
+- [ ] The submitted run had zero human input after the job message
+- [ ] Reused tools credited
+- [ ] Submitted by Mon Dec 21, 6:00 PM IST
+
+---
+
+## 14. Risks and fixes
+
+| Risk | Fix |
+|---|---|
+| Codex hits its limit mid-run | Watchdog quota alert → immediate switch to Builder-2. Alternate machines between runs |
+| Grok weekly limit runs out | Builder-2 and Debugger switch to DeepSeek V4 Pro (between runs) |
+| DeepSeek outage | OpenCode Zen free or Gemini free tier for that run |
+| Recon writes a wrong run profile | Recon drills on 2 task shapes; Recon reads tests before the job text |
+| Chain stalls because no one mentioned the next seat | Room rule + Watchdog |
+| Endless fix loop | 3-attempt cap → Debugger → skip → one hardening retry |
+| Flaky tests waste attempts | Checker reruns a failing check once before reporting |
+| A later stage breaks an earlier one | Full suite at every Checker pass; rollback to the last passing tag |
+| Two builders collide on files | Lanes + Planner sequencing of cross-lane changes |
+| Permission prompt freezes the run | Pre-approve everything; smoke test requires 0 prompts |
+| Disqualified for a task-specific mandate | Checker script + pre-commit hook + teammate review + mandate test |
+| Container fails offline | Foundation phase + local base image + Gatekeeper veto + fresh-clone check |
+| A dependency's license isn't MIT-compatible | Builder, Builder-2 and Gatekeeper license rules |
+| Laptop sleeps or internet drops | Sleep off, charger in, wired internet if possible |
+| Room data lost (free plan keeps 2 weeks) | Export the room right after every run |
+| Recording lost or video too large | OBS tested in rehearsal, MKV recording, 1080p at ~5 Mbps export |
+| Watchdog judged as steering | Ask at kick-off; remove it and the failover lines if needed |
+
+---
+
+## 15. Fair play (protect your eligibility)
+- Never touch a run in progress. If you have to intervene, that run isn't submittable, so restart.
+- Don't rehearse on the real task before kick-off; use the practice tasks.
+- Don't tune mandates to the revealed task. All task knowledge enters only through `JOB.md` and the job message.
+- Each person uses only their own Codex and Grok accounts.
+- Credit everything you reused.
+- Follow the Starfield code of conduct.
+
+---
+
+## 16. Build in public (optional, not scored)
+Post when you register, a diagram of your band, wins and failures from each run, and the final demo. Tag BAND and Starfield Labs and use **#BuildYourBAND**.
