@@ -51,3 +51,13 @@ The independent check below passed both host groups, both in-image groups, the d
 sh ../dark-factory/drills/inventory/verify_release.sh 5f3fe7b ae87d1c
 git diff --exit-code 5f3fe7b ae87d1c -- JOB.md test.sh
 ```
+
+## Result and retrospective
+
+Gatekeeper issued RELEASE PASS at 20:06:17 UTC on ae87d1c. Planner committed the handover at 20:06:25 UTC in babd9e8. Total elapsed time was 17 min 45 s. Six entries were tagged (S0, S0b, S1, S2, S3, S4), none skipped. The final two commits changed only control files. One source reassignment, three silence alerts, one release block, two injected feature failures, no reported regressions and zero permission requests across six seats.
+
+The 46-message text export contained one operator post. The audit flagged eight routing issues (four multiple-recipient posts, three premature feature dispatches and one unsolicited reply). One message mentioned the operator. A later duplicate gate verdict and malformed owner evidence also merit review. The first Builder silence did not trigger the intended resend. The standby created a source placeholder before formal transfer. The guidelines for AI Factory Six v2 address these issues but have not been live-tested. No claim of full autonomy is warranted.
+
+The monitor missed the Markdown heading used to close the run. We stopped it manually after the committed handover, then added support for uppercase Markdown headings and a regression test. The dry check recognized the completed file. The 184-second accelerated replay passed a full FFmpeg decode. It is a reconstruction, not screen footage.
+
+OpenCode session estimates sampled around handover totaled approximately $4.93 ($0.219020 DeepSeek and $4.710282 Grok). Codex was unattributed in the BAND estimate. These figures exclude any subscription charges. Billing and remaining quota require the provider accounts.

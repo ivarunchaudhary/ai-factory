@@ -4,6 +4,8 @@
 
 **Practice evidence only.** In [rehearsal 3](runs/practice-3.md) a single job produced an offline CLI in 6 min 37 s. The host and container each passed five checks. The room recorded no further user messages or permission requests. The two foundation tags and both gate tags resolve to the same product commit. Two feature labels were missing from the handover, so we cannot report a verified stage count. Provider charges were unavailable.
 
+[Practice 4](runs/practice-4.md) deliberately stalled Builder, injected two validation failures and withheld a required image file. After takeover, diagnosis and a release veto, the repaired image passed in 17 min 45 s. The monitor required manual intervention and the routing audit flagged eight findings.
+
 ## How it works
 
 Planner reads supplied tests first and records a baseline, commands, file ownership and stage deadlines. Two builders leave files in a shared checkout. Planner alone commits named paths. Checker verifies a clean export of the proposed commit. Gatekeeper can block release even after a passing host suite. The service in this branch is an earlier practice fixture. Use a new repository for each job.
@@ -87,6 +89,7 @@ Checker reruns a failing check once to identify flakes. A confirmed first test f
 | [1](runs/practice-1.md) | A Git permission prompt interrupted work | Test a dedicated run repository |
 | [2](runs/practice-2.md) | Moving Git did not remove prompts. Tagged platform lacked source. Quota stalled progress | Planner commits both foundations together. Verify a clean archive. Add Watchdog |
 | [3](runs/practice-3.md) | Combined archive passed without prompts. Four extra or misrouted posts and incomplete stage accounting remained | One gate requester, file-only handover, ledger reconciliation and explicit reserve check |
+| [4](runs/practice-4.md) | CLI rejected the alert format. Early dispatches and extra recipients remained | Resolve the live Planner handle, recognize Markdown handovers and add explicit team routing rules |
 
 ## Reused work and reproduction
 

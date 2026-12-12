@@ -56,3 +56,5 @@ The setup guide creates `service/` as the shared working directory for a run.
 Read [FACTORY.md](FACTORY.md) for diagrams, failure rules and observed results. [Rehearsal 3](runs/practice-3.md) reached an offline release with no additional user messages or permission prompts. The routing audit still found four deviations. The [controlled exercise](drills/inventory/JOB.md) deliberately injects faults and must stay outside any official workspace.
 
 [Evidence guide](room-export/README.md) · [MIT license](LICENSE)
+
+[Recovery drill results](runs/practice-4.md) · [Rehearsal slides](presentation/practice-deck.pdf) · [Video plan](presentation/storyboard.md)
