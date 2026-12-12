@@ -1,0 +1,32 @@
+# PROGRESS
+
+- 18:37 UTC Recon complete. PLAN.md written. Time box ends 19:37, reserve starts 19:17.
+- 18:37 Sent foundation handoffs: F1 -> Builder, F2 -> Builder-2.
+- 18:39 F1 reported (Builder): tally.sh skeleton runs, invalid=2, others stub. Verified by inspection: `sh test.sh` -> FAIL count/unique/frequency, PASS invalid.
+- 18:40 F2 reported (Builder-2): build exit 0, run count exit 0 (stub), base busybox:1.37, commit c935279.
+- 18:39 F1 PASS (Checker): harness runs, invalid passes, tests/JOB byte-identical. Attempts 1, flaky none, tag stage-pass-F1.
+- 18:40 F2 PASS (Checker): rebuilt/ran offline, unknown mode exit 2, tests/JOB byte-identical. Attempts 1, flaky none, tag stage-pass-F2.
+- 18:41 Both foundations PASSED. Requested Gatekeeper container gate.
+- 18:41 GATE PASS (Gatekeeper): build+run offline, bad mode RC=2, tag container-pass-gate. Soft: README ok, busybox GPL-2.0 noted non-blocking.
+- 18:41 STAGE S1 count -> Builder (attempt 1, start 18:41, end 18:46).
+- 18:42 S1 built (Builder): count PASS, unique/frequency FAIL, invalid PASS.
+- 18:42 S1 PASS (Checker): 'sh test.sh count' PASS; only stubbed groups fail; tests unchanged. Attempts 1, flaky none, tag stage-pass-S1.
+- 18:43 STAGE S2 unique -> Builder (attempt 1, start 18:43, end 18:47).
+- 18:44 S2 built (Builder): unique PASS; full count+unique PASS, frequency FAIL, invalid PASS.
+- 18:44 S2 PASS (Checker): count refactored to words()|awk, no regression. Attempts 1, flaky none, tag stage-pass-S2.
+- 18:44 STAGE S3 invalid -> Builder (attempt 1, start 18:44, end 18:48).
+- 18:45 S3 reported (Builder): invalid PASS, source unchanged from S2.
+- 18:45 S3 PASS (Checker): source byte-identical to S2, bad-mode exit 2. Attempts 1, flaky none, tag stage-pass-S3.
+- 18:45 STAGE S4 frequency -> Builder (attempt 1, start 18:45, end 18:53). Hardest stage.
+- 18:53 S4 attempt 1 STALLED: no Builder report; frequency still a stub in tally.sh. Run went quiet.
+- 19:02 Person resumed the run. Re-issued S4 to Builder (attempt 2, start 19:02, end 19:12). Frequency still last source stage; S5 container next, then release reserve at 19:17.
+- 19:04 S4 reported (Builder, attempt 2): frequency PASS; full harness count/unique/frequency/invalid all PASS. Only tally.sh changed (+17/-1).
+- 19:04 Sent Checker to verify S4. On PASS: tag stage-pass-S4, then S5 container -> Builder-2, then release check.
+- 19:05 S4 PASS (Checker): full harness green, edge probes clean. Attempts 2, flaky none, commit 1c88fae, tag stage-pass-S4. All four source stages passed.
+- 19:05 STAGE S5 container modes -> Builder-2 (attempt 1, start 19:05, end 19:13). Last stage before release reserve 19:17.
+- 19:06 S5 reported (Builder-2): rebuild only, no container edits, HEAD 1c88fae. Container: count 3, unique 3, frequency a1/b2/c1, empty empty, bad exit 2 (46B stderr), build exit 0.
+- 19:06 Sent Checker to verify S5; Gatekeeper container gate follows its pass, then release.
+- 19:07 S5 PASS (Checker): build exit 0; all modes correct; host-vs-container byte-identical; tests/JOB/tally unchanged. Attempts 1, flaky none, tag stage-pass-S5. ALL STAGES PASSED.
+- 19:07 Hardening: no skipped stages, no retries owed; earlier README soft check passed, error text unchanged. Closing hardening.
+- 19:07 RELEASE requested from Gatekeeper (also serves the post-S5 container gate). Skipped stages: none. Time box ends 19:37.
+- 19:08 RELEASE PASS (Gatekeeper): offline build+run all modes, bogus mode rc=2, harness green, tests/JOB unchanged, host==container; tag release-pass-S5. Soft: busybox base GPL-2.0 (non-blocking); PLAN/PROGRESS/LOG untracked. Run complete.
