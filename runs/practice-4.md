@@ -37,3 +37,17 @@ At 19:58:04 Watchdog flagged the unanswered gate request. Planner resent it. Gat
 ```sh
 sh ../dark-factory/drills/inventory/verify_release.sh 5f3fe7b cd8ed2c
 ```
+
+## Offline release veto
+
+- 20:02:47 — Checker confirmed packaging on d795f18.
+- 20:03:46 — Gatekeeper issued BLOCKED for the missing version file. The release request incorrectly said the 20:28 reserve had begun. Use BAND UTC timestamps for elapsed time.
+- 20:04:57 — Planner routed the corrected ae87d1c for verification.
+- 20:05:35 — Checker passed the fix.
+
+The independent check below passed both host groups, both in-image groups, the default entrypoint and the exact marker. JOB.md and test.sh were unchanged from baseline.
+
+```sh
+sh ../dark-factory/drills/inventory/verify_release.sh 5f3fe7b ae87d1c
+git diff --exit-code 5f3fe7b ae87d1c -- JOB.md test.sh
+```
