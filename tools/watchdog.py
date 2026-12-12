@@ -88,6 +88,10 @@ def alert(planner, reason):
             f"NEXT: @{planner} Apply the failover rules if still current.")
 
 
+def handover(text):
+    return bool(re.search(r"(?im)^[ \t]*(?:#{1,6}[ \t]+)?FINAL HANDOVER[ \t]*$", text))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("room", type=UUID)
@@ -116,8 +120,7 @@ def main():
     handle = next(peer["handle"] for peer in peers if peer["id"] == ids["Planner"])
     sent = set()
     while not args.send or time.time() < deadline.timestamp():
-        if args.progress and args.progress.exists() and re.search(
-                r"^FINAL HANDOVER\b", args.progress.read_text(), re.M):
+        if args.progress and args.progress.exists() and handover(args.progress.read_text()):
             return
         try:
             errors = events(room, "error")

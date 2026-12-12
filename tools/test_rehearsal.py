@@ -8,7 +8,7 @@ from uuid import UUID
 from audit_handoffs import issues
 from export_room import public_event
 from verify_snapshot import git, verify
-from watchdog import alert, decision
+from watchdog import alert, decision, handover
 
 IDS = {name: str(UUID(int=i)) for i, name in enumerate(
     ["Planner", "Builder", "Builder-2", "Checker", "Watchdog"], 1)}
@@ -22,6 +22,12 @@ def event(sender, target, second, content="work"):
 class Monitor(unittest.TestCase):
     job = event("Planner", "Builder", 1)
     error = event("Builder", None, 3, "You’ve hit your usage limit.")
+
+    def test_handover_heading(self):
+        for text in ("FINAL HANDOVER", "## FINAL HANDOVER\n- Done"):
+            self.assertTrue(handover(text))
+        self.assertFalse(handover("FINAL HANDOVER pending"))
+        self.assertFalse(handover("## Final handover (pending)"))
 
     def test_quota(self):
         reason = decision([self.job], [self.error], IDS, 4)
