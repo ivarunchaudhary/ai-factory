@@ -8,6 +8,7 @@ import unittest
 from uuid import UUID
 
 from datetime import datetime, timezone
+from preflight import MANDATES, seat_issues, workspace_issues
 from audit_handoffs import deadline_issues, issues
 from export_room import public_event
 from verify_snapshot import git, verify
@@ -147,6 +148,18 @@ class Routing(unittest.TestCase):
         again = dict(reply, content=reply["content"]+" again")
         self.assertEqual(list(issues([request, reply, again])), [(again, "duplicate gate verdict")])
 
+    def test_release_freezes_dispatch(self):
+        request = dict(event("Planner", None, 1, "STAGE: Foundation\nEVIDENCE: " + "a"*40 + "\nNEXT: verify"),
+                       sender_type="Agent", sender_name="Planner", mention_names={"gate":"Gatekeeper"})
+        reply = dict(event("Checker", "Planner", 2, "STATUS: CONTAINER PASS " + "a"*40 + "\nNEXT: start"),
+                     sender_type="Agent", sender_name="Gatekeeper")
+        release = dict(request, content=request["content"].replace("Foundation", "Release"))
+        task = dict(event("Planner", "Builder", 4, "STAGE: Stage 2\nNEXT: build"),
+                    sender_type="Agent", sender_name="Planner")
+        self.assertFalse(list(issues([request, reply, task])))
+        self.assertEqual(list(issues([request, reply, release, task])),
+                         [(task, "numbered stage during release")])
+
     def test_missed_resend(self):
         first, second = [dict(event("Watchdog","Planner",i,"SILENCE Builder task strike " + str(i) + "\nNEXT: act"),
                              sender_type="Agent", sender_name="Watchdog") for i in [1,2]]
@@ -203,6 +216,35 @@ class Snapshots(unittest.TestCase):
         self.start = git("rev-parse", "HEAD")
         for file in ["source","platform","PROGRESS.md","unrelated"]:
             Path(file).write_text("example")
+
+    def test_preflight_rejects_reused_run(self):
+        root = Path.cwd()
+        Path("JOB.md").write_text("practice")
+        git("add", ".")
+        git("commit", "-qm", "prior run")
+        self.assertIn("Prior control files", next(workspace_issues(root)))
+        git("rm", "-q", "PROGRESS.md")
+        git("commit", "-qm", "fresh fixture")
+        self.assertFalse(list(workspace_issues(root)))
+        Path("unrelated").write_text("dirty")
+        self.assertIn("pending changes", next(workspace_issues(root)))
+
+    @patch("preflight.read")
+    def test_preflight_checks_workspace_and_link(self, read):
+        root = Path.cwd()
+        template = json.dumps({"template": {"spawn_cwd": str(root)}})
+        read.side_effect = [template, "  path: " + str(MANDATES / "planner.md")]
+        self.assertFalse(list(seat_issues(root, "planner")))
+        read.side_effect = [template, "  path: old/planner.md"]
+        self.assertEqual(len(list(seat_issues(root.parent, "planner"))), 2)
+
+    def test_planner_scoped_commit(self):
+        git("add", "unrelated")
+        git("add", "--", "source", "platform")
+        git("commit", "--only", "-qm", "foundation", "--", "source", "platform")
+        self.assertEqual(git("diff", "--cached", "--name-only"), "unrelated")
+        self.assertEqual(set(git("diff", "--name-only", self.start, "HEAD").splitlines()),
+                         {"source", "platform"})
 
     def check(self):
         return verify("HEAD", self.start, ["test.sh"], ["platform","source"],

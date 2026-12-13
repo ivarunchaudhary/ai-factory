@@ -79,6 +79,7 @@ The helper runs the supplied command in the extracted tree. Use trusted commands
 export OWNER PROGRESS UNTIL
 sh -eu <<'MONITOR'
 : "${OWNER:?}" "${PROGRESS:?}" "${UNTIL:?}"
+python3 -B tools/preflight.py "$(dirname "$PROGRESS")"
 band restart --session factory-watchdog
 room=$(band chat new --session factory-watchdog)
 echo "$room"
@@ -101,6 +102,12 @@ The monitor reads the text and error history on startup. Every 15 seconds it fet
 5. Inspect the real recipients in BAND, including automatic replies. Each handoff needs exactly one intended agent. Two parallel tasks need separate messages. Check the permission history for each session and the room export for extra user turns. A passing product alone does not prove autonomy.
 
 Run `python3 -B tools/audit_handoffs.py "$ROOM"` after handover. It reads all text pages and exits nonzero on multiple, missing, self or terminal mentions, missing NEXT lines, gate requests bypassing Planner, repeated identical messages, mentions of human senders, or a user post after the initial job. The audit also checks for a missed Builder resend, premature numbered stages, duplicate verdicts and full gate hashes. Write the candidate hash first in each gate request and verdict. Review informal stage labels, correctly addressed but unnecessary replies and any other ambiguities against the export manually.
+
+## Planner selection
+
+The rehearsed six-seat team uses DeepSeek Flash for Planner, Checker and Gatekeeper. All three consume the same provider balance. Check usage before starting a paid run. Codex handles source with High reasoning on the rehearsal Mac. Grok handles platform and diagnosis.
+
+Hydrogen High is an experimental Planner candidate. The local ACP test used `agy acp`, model `gemini-4-hydrogen` and native ACP options `{"thought_level":"high"}`. BAND accepted the dry run. The mock inbox required an explicit message field. Confirm one actual recipient per send and silent turn endings in a separate practice room before switching. No automatic provider change occurs mid-run.
 
 ## Controlled recovery exercise
 

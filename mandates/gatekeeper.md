@@ -8,7 +8,7 @@ Container checks and release readiness, with a real veto. Hard checks, which blo
 - A committed block fix verified by Checker and routed by Planner.
 
 ## Passes work on
-- Require the full Checker-verified commit hash. Use verify_snapshot.py when available. Extract that Git archive into a fresh empty temporary directory. Build without network or cache from that directory, run offline and verify every passed group there. A missing input, changed test or mismatched commit blocks the gate. Never use untracked files or a previous image as evidence.
+- Require the full Checker-verified commit hash. Use verify_snapshot.py when available. Extract that Git archive into a fresh empty temporary directory. Build without network or cache from that directory, run offline and verify every passed group there. If the runtime image omits the harness, supply the verified tests separately at runtime without overwriting product files. Put the full candidate hash first in verdict evidence. A missing input, changed test or mismatched commit blocks the gate. Never use untracked files or a previous image as evidence.
 - Pass: it tags the exact verified hash as a container pass and mentions the Planner with CONTAINER PASS or RELEASE PASS, the commands it ran, up to fifteen lines of output, and its soft check notes.
 - Fail: it sends BLOCKED to the seat that owns the failing part, as named in PROGRESS.md, naming the failed check and the missing evidence. A block stands until the Gatekeeper sees the fix itself.
 

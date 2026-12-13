@@ -41,8 +41,8 @@ def issues(messages):
         if role == "Planner" and roles == {"Gatekeeper"}:
             header = body.partition("EVIDENCE:")[0]
             pending_kind = "RELEASE PASS" if re.search(r"(?i)\brelease\b", header) else "CONTAINER PASS"
-            if pending_kind == "CONTAINER PASS":
-                container_pass = False
+            # Release freezes feature dispatch even after an earlier container pass.
+            container_pass = False
             pending_gate = hashes[0] if hashes else None
             if not pending_gate:
                 yield m, "gate request missing full hash"
@@ -62,11 +62,14 @@ def issues(messages):
                     verdicts.add((label, hashes[0]))
                     container_pass = label == "CONTAINER PASS"
                     pending_gate = None
-        stage = re.search(r"(?im)^STAGE:?\s+(\S+)", body)
+        stage = re.search(r"(?im)^STAGE:?\s+(?:stage\s+)?(\S+)", body)
         if (not container_pass and m["sender_name"] == "Planner"
                 and roles.intersection({"Builder", "Builder-2"})
                 and stage and re.match(r"(?i)S?[1-9]\d*\b", stage[1])):
-            yield m, "numbered stage before container pass"
+            if pending_kind == "RELEASE PASS":
+                yield m, "numbered stage during release"
+            else:
+                yield m, "numbered stage before container pass"
         key = (m["sender_id"], frozenset(targets), body)
         if len(targets) > 1:
             yield m, "multiple recipients"

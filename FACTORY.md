@@ -91,6 +91,7 @@ Checker reruns a failing check once to identify flakes. A confirmed first test f
 | [3](runs/practice-3.md) | Combined archive passed without prompts. Four extra or misrouted posts and incomplete stage accounting remained | One gate requester, file-only handover, ledger reconciliation and explicit reserve check |
 | [4](runs/practice-4.md) | CLI rejected the alert format. Early dispatches and extra recipients remained | Resolve the live Planner handle, recognize Markdown handovers and add explicit team routing rules |
 | [5](runs/practice-5.md) | Resend and gate order worked. System sleep interrupted the run and the deadline passed | Accept inline fields, check committed handover time and keep the rehearsal Mac awake during monitoring |
+| Follow-up checks | All parked seats still targeted the completed job. The Planner trial advertised a skipped mode twice | Check workspace and mandate links before room creation. Limit usage examples to verified capabilities. Recheck the exact release hash |
 
 ## Reused work and reproduction
 

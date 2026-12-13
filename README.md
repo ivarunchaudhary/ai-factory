@@ -92,4 +92,6 @@ python3 -B tools/check_mandate.py mandates/*.md
 python3 -B tools/test_rehearsal.py
 ```
 
+Before creating a practice room, run `python3 -B tools/preflight.py "$run"` with the path of the new job repository. Add `--seats 4` for a smaller team. This reads parked BAND templates and Git state without sending a message or invoking a model. It flags old run files, pending changes, incorrect workspace paths and stale instruction links. It cannot verify live room permissions or remaining provider credit.
+
 The mandate scan checks generic wording and structure. The tests cover missing files, protected tests, tag reuse, retries, gate verdicts, credential filtering and late handovers. See [SETUP.md](SETUP.md) for live agents, the [room evidence guide](room-export/README.md) for exports and the [practice slides](presentation/practice-deck.pdf) for a walkthrough. The [recording plan](presentation/storyboard.md) and [submission checklist](presentation/submission-draft.md) describe the remaining evidence.
