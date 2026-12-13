@@ -5,3 +5,11 @@ agent_config.yaml
 *.log
 recordings/
 .DS_Store
+
+__pycache__/
+*.pyc
+
+# Review and explicitly select public evidence before staging.
+/room-export/*
+!/room-export/README.md
+*.bundle
